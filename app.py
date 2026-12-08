@@ -46,5 +46,5 @@ with right:
 st.divider()
 st.caption(
     "The song pool is private to authenticated accounts. Upload only songs you are permitted to use. "
-    "The portal uses the public anon key and signed-in user JWT only."
+    "Supabase credentials stay server-side; catalog authorization uses the signed-in user's JWT."
 )

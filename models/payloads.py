@@ -36,6 +36,10 @@ class SongDraft:
     title: str
     author: str | None
     ccli_number: str | None
+    language: str | None
+    denomination: str | None
+    hymn_book: str | None
+    hymn_number: str | None
     content: dict
 
     @classmethod
@@ -93,8 +97,16 @@ class SongDraft:
             raise ValidationError("Arrangement must be a list of section keys.")
 
         content = deepcopy(value)
+        language = _optional_text(value.get("language"), "Language", 80)
+        denomination = _optional_text(value.get("denomination"), "Denomination", 120)
+        hymn_book = _optional_text(value.get("hymnBook"), "Hymn book", 160)
+        hymn_number = _optional_text(value.get("hymnNumber"), "Hymn number", 40)
         content["id"] = song_id
         content["title"] = title
+        content["language"] = language
+        content["denomination"] = denomination
+        content["hymnBook"] = hymn_book
+        content["hymnNumber"] = hymn_number
         content["sections"] = sections
         content["arrangement"] = arrangement
         return cls(
@@ -102,6 +114,10 @@ class SongDraft:
             title=title,
             author=_optional_text(value.get("author"), "Author", 240),
             ccli_number=_optional_text(value.get("ccliNumber"), "CCLI number", 40),
+            language=language,
+            denomination=denomination,
+            hymn_book=hymn_book,
+            hymn_number=hymn_number,
             content=content,
         )
 
